@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiTakip | Sağlık Kayıtları</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo">🐾 PatiTakip</a>
+      <button class="menu-buton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hayvanlar.html">Hayvanlarım</a></li>
+          <li><a href="saglik.html">Sağlık Kayıtları</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Sağlık Kayıtları</h1>
+
+    <section class="panel">
+      <h2 id="formBaslik">Yeni Kayıt Ekle</h2>
+      <p id="hayvanYok" class="uyari" hidden>
+        Kayıt eklemek için önce bir hayvan eklemelisin. <a href="hayvanlar.html">Hayvan ekle →</a>
+      </p>
+      <form id="kayitForm">
+        <div class="form-satir form-satir-3">
+          <div class="form-grup">
+            <label for="hayvanId">Hayvan *</label>
+            <select id="hayvanId" required name="hayvanId">
+              <option value="">Seçin...</option>
+              <option value="1">🐱 Boncuk</option>
+              <option value="2">🐶 Karabaş</option>
+              <option value="3">🐦 Limon</option>
+            </select>
+            <small class="hata"></small>
+          </div>
+          <div class="form-grup">
+            <label for="tip">Kayıt tipi *</label>
+            <select id="tip" required name="tip">
+              <option value="">Seçin...</option>
+              <option>Aşı</option>
+              <option>Veteriner Kontrolü</option>
+              <option>İlaç</option>
+              <option>Diğer</option>
+            </select>
+            <small class="hata"></small>
+          </div>
+          <div class="form-grup">
+            <label for="baslik">Başlık *</label>
+            <input type="text" id="baslik" required name="baslik" placeholder="Örn. Kuduz aşısı">
+            <small class="hata"></small>
+          </div>
+        </div>
+
+        <div class="form-satir form-satir-3">
+          <div class="form-grup">
+            <label for="tarih">İşlem tarihi *</label>
+            <input type="date" id="tarih" required name="tarih">
+            <small class="hata"></small>
+          </div>
+          <div class="form-grup">
+            <label for="sonrakiTarih">Sonraki tarih</label>
+            <input type="date" id="sonrakiTarih" name="sonrakiTarih">
+            <small class="hata"></small>
+          </div>
+          <div class="form-grup">
+            <label for="not">Not</label>
+            <input type="text" id="not" name="not" placeholder="İsteğe bağlı">
+            <small class="hata"></small>
+          </div>
+        </div>
+
+        <div class="form-butonlar">
+          <button type="submit" id="kaydetButon" class="buton">Ekle</button>
+          <button type="button" id="iptalButon" class="buton buton-ikincil" hidden>Vazgeç</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-ust">
+        <h2>Kayıt Listesi</h2>
+        <select id="hayvanFiltre" aria-label="Hayvana göre filtrele">
+          <option value="">Tüm hayvanlar</option>
+          <option value="1">🐱 Boncuk</option>
+          <option value="2">🐶 Karabaş</option>
+          <option value="3">🐦 Limon</option>
+        </select>
+      </div>
+      <div class="tablo-kapsayici">
+        <table class="tablo">
+          <thead>
+            <tr>
+              <th>Hayvan</th>
+              <th>Tip</th>
+              <th>Başlık</th>
+              <th>Tarih</th>
+              <th>Sonraki</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <!-- Hafta 6: sabit örnek satırlar. Hafta 8'de JavaScript ile localStorage'dan doldurulacak. -->
+          <tbody id="kayitTablosu">
+            <tr>
+              <td data-etiket="Hayvan">Karabaş</td>
+              <td data-etiket="Tip">Veteriner Kontrolü</td>
+              <td data-etiket="Başlık">Genel kontrol</td>
+              <td data-etiket="Tarih">01.11.2026</td>
+              <td data-etiket="Sonraki">30.04.2027</td>
+              <td data-etiket="Durum"><span class="rozet rozet-yesil">Planlı</span></td>
+              <td data-etiket="İşlem">
+                <button class="buton buton-kucuk buton-ikincil">Düzenle</button>
+                <button class="buton buton-kucuk buton-tehlike">Sil</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-etiket="Hayvan">Limon</td>
+              <td data-etiket="Tip">Veteriner Kontrolü</td>
+              <td data-etiket="Başlık">Gaga ve tırnak bakımı</td>
+              <td data-etiket="Tarih">02.10.2026</td>
+              <td data-etiket="Sonraki">-</td>
+              <td data-etiket="Durum"><span class="rozet ">-</span></td>
+              <td data-etiket="İşlem">
+                <button class="buton buton-kucuk buton-ikincil">Düzenle</button>
+                <button class="buton buton-kucuk buton-tehlike">Sil</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-etiket="Hayvan">Boncuk</td>
+              <td data-etiket="Tip">İlaç</td>
+              <td data-etiket="Başlık">İç parazit</td>
+              <td data-etiket="Tarih">28.08.2026</td>
+              <td data-etiket="Sonraki">26.11.2026</td>
+              <td data-etiket="Durum"><span class="rozet rozet-kirmizi">Gecikti</span></td>
+              <td data-etiket="İşlem">
+                <button class="buton buton-kucuk buton-ikincil">Düzenle</button>
+                <button class="buton buton-kucuk buton-tehlike">Sil</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-etiket="Hayvan">Karabaş</td>
+              <td data-etiket="Tip">Aşı</td>
+              <td data-etiket="Başlık">Kuduz aşısı</td>
+              <td data-etiket="Tarih">26.12.2025</td>
+              <td data-etiket="Sonraki">26.12.2026</td>
+              <td data-etiket="Durum"><span class="rozet rozet-yesil">Planlı</span></td>
+              <td data-etiket="İşlem">
+                <button class="buton buton-kucuk buton-ikincil">Düzenle</button>
+                <button class="buton buton-kucuk buton-tehlike">Sil</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-etiket="Hayvan">Boncuk</td>
+              <td data-etiket="Tip">Aşı</td>
+              <td data-etiket="Başlık">Karma aşı</td>
+              <td data-etiket="Tarih">11.12.2025</td>
+              <td data-etiket="Sonraki">11.12.2026</td>
+              <td data-etiket="Durum"><span class="rozet rozet-turuncu">Yaklaşıyor</span></td>
+              <td data-etiket="İşlem">
+                <button class="buton buton-kucuk buton-ikincil">Düzenle</button>
+                <button class="buton buton-kucuk buton-tehlike">Sil</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">© <span id="yil"></span> PatiTakip </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

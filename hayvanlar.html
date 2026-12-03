@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiTakip | Hayvanlarım</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo">🐾 PatiTakip</a>
+      <button class="menu-buton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hayvanlar.html">Hayvanlarım</a></li>
+          <li><a href="saglik.html">Sağlık Kayıtları</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Hayvanlarım</h1>
+
+    <div class="iki-sutun">
+      <section class="panel">
+        <h2 id="formBaslik">Yeni Hayvan Ekle</h2>
+        <form id="hayvanForm">
+          <div class="form-grup">
+            <label for="ad">Ad *</label>
+            <input type="text" id="ad" required name="ad" placeholder="Örn. Boncuk">
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="tur">Tür *</label>
+              <select id="tur" required name="tur">
+                <option value="">Seçin...</option>
+                <option>Kedi</option>
+                <option>Köpek</option>
+                <option>Kuş</option>
+                <option>Balık</option>
+                <option>Tavşan</option>
+                <option>Diğer</option>
+              </select>
+              <small class="hata"></small>
+            </div>
+            <div class="form-grup">
+              <label for="cins">Cins</label>
+              <input type="text" id="cins" name="cins" placeholder="Örn. Tekir">
+              <small class="hata"></small>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="dogumTarihi">Doğum tarihi *</label>
+              <input type="date" id="dogumTarihi" required name="dogumTarihi">
+              <small class="hata"></small>
+            </div>
+            <div class="form-grup">
+              <label for="kilo">Kilo (kg)</label>
+              <input type="number" id="kilo" name="kilo" step="0.1" placeholder="Örn. 4.5">
+              <small class="hata"></small>
+            </div>
+          </div>
+
+          <div class="form-grup">
+            <span class="etiket-baslik">Cinsiyet *</span>
+            <div class="radyo-grup">
+              <label><input type="radio" name="cinsiyet" value="Dişi" required> Dişi</label>
+              <label><input type="radio" name="cinsiyet" value="Erkek"> Erkek</label>
+            </div>
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-grup">
+            <label for="not">Not</label>
+            <textarea id="not" name="not" rows="3" placeholder="Alerji, mama tercihi vb."></textarea>
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-butonlar">
+            <button type="submit" id="kaydetButon" class="buton">Ekle</button>
+            <button type="button" id="iptalButon" class="buton buton-ikincil" hidden>Vazgeç</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div class="filtreler">
+          <input type="search" id="arama" placeholder="İsme göre ara...">
+          <select id="turFiltre">
+            <option value="">Tüm türler</option>
+            <option>Kedi</option>
+            <option>Köpek</option>
+            <option>Kuş</option>
+            <option>Balık</option>
+            <option>Tavşan</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <!-- Hafta 6: sabit örnek kartlar. Hafta 7'de JavaScript ile localStorage'dan oluşturulacak. -->
+        <div id="hayvanListesi" class="kart-izgara">
+          <article class="kart">
+            <div class="kart-ust">
+              <span class="emoji">🐱</span>
+              <div>
+                <h3>Boncuk</h3>
+                <p class="soluk">Kedi · Tekir</p>
+              </div>
+            </div>
+            <ul class="kart-bilgi">
+              <li><strong>Yaş:</strong> 2 yaş 2 ay</li>
+              <li><strong>Cinsiyet:</strong> Dişi</li>
+              <li><strong>Kilo:</strong> 4.2 kg</li>
+              <li><strong>Sağlık kaydı:</strong> 2</li>
+            </ul>
+            <p class="not">Kuru mamaya alerjisi var.</p>
+            <div class="kart-butonlar">
+              <a class="buton buton-ikincil" href="saglik.html">Kayıtlar</a>
+              <button class="buton buton-ikincil">Düzenle</button>
+              <button class="buton buton-tehlike">Sil</button>
+            </div>
+          </article>
+
+          <article class="kart">
+            <div class="kart-ust">
+              <span class="emoji">🐶</span>
+              <div>
+                <h3>Karabaş</h3>
+                <p class="soluk">Köpek · Golden</p>
+              </div>
+            </div>
+            <ul class="kart-bilgi">
+              <li><strong>Yaş:</strong> 4 yaş 1 ay</li>
+              <li><strong>Cinsiyet:</strong> Erkek</li>
+              <li><strong>Kilo:</strong> 28 kg</li>
+              <li><strong>Sağlık kaydı:</strong> 2</li>
+            </ul>
+            <div class="kart-butonlar">
+              <a class="buton buton-ikincil" href="saglik.html">Kayıtlar</a>
+              <button class="buton buton-ikincil">Düzenle</button>
+              <button class="buton buton-tehlike">Sil</button>
+            </div>
+          </article>
+
+          <article class="kart">
+            <div class="kart-ust">
+              <span class="emoji">🐦</span>
+              <div>
+                <h3>Limon</h3>
+                <p class="soluk">Kuş · Muhabbet</p>
+              </div>
+            </div>
+            <ul class="kart-bilgi">
+              <li><strong>Yaş:</strong> 6 aylık</li>
+              <li><strong>Cinsiyet:</strong> Erkek</li>
+              <li><strong>Kilo:</strong> -</li>
+              <li><strong>Sağlık kaydı:</strong> 1</li>
+            </ul>
+            <div class="kart-butonlar">
+              <a class="buton buton-ikincil" href="saglik.html">Kayıtlar</a>
+              <button class="buton buton-ikincil">Düzenle</button>
+              <button class="buton buton-tehlike">Sil</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">© <span id="yil"></span> PatiTakip </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

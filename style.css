@@ -1,0 +1,659 @@
+/* ===== Değişkenler ve temel ayarlar ===== */
+:root {
+  --ana: #2f7d6d;
+  --ana-koyu: #23604f;
+  --ana-acik: #e5f2ef;
+  --metin: #1f2a2e;
+  --soluk: #6b7b80;
+  --zemin: #f6f8f7;
+  --beyaz: #ffffff;
+  --kenar: #dfe6e4;
+  --kirmizi: #c0392b;
+  --kirmizi-acik: #fdecea;
+  --turuncu: #b9770e;
+  --turuncu-acik: #fdf3e1;
+  --yesil: #1e8449;
+  --yesil-acik: #e6f6ec;
+  --golge: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --kose: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--metin);
+  background: var(--zemin);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+a {
+  color: var(--ana);
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.kapsayici {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.kapsayici.dar {
+  max-width: 720px;
+}
+
+/* ===== Üst menü (Flexbox) ===== */
+.ust {
+  background: var(--beyaz);
+  border-bottom: 1px solid var(--kenar);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ust-icerik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ana-koyu);
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--metin);
+  font-weight: 500;
+}
+
+.menu a:hover {
+  background: var(--ana-acik);
+}
+
+.menu a.aktif {
+  background: var(--ana);
+  color: var(--beyaz);
+}
+
+.menu-buton {
+  display: none;
+  background: none;
+  border: 1px solid var(--kenar);
+  border-radius: 8px;
+  font-size: 1.4rem;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+/* ===== Alt bilgi ===== */
+.alt {
+  background: var(--ana-koyu);
+  color: #d6ebe6;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===== Paneller ve kartlar ===== */
+.panel {
+  background: var(--beyaz);
+  border: 1px solid var(--kenar);
+  border-radius: var(--kose);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--golge);
+}
+
+.panel-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.panel-ust h2 {
+  margin-bottom: 0;
+}
+
+/* Kart ızgarası (Grid) */
+.kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kart {
+  background: var(--beyaz);
+  border: 1px solid var(--kenar);
+  border-radius: var(--kose);
+  padding: 1.1rem;
+  box-shadow: var(--golge);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.kart-ust {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.kart-bilgi {
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.not {
+  background: var(--zemin);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.88rem;
+}
+
+.kart-butonlar {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.soluk {
+  color: var(--soluk);
+  font-size: 0.88rem;
+}
+
+.bos {
+  color: var(--soluk);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+/* İki sütunlu düzen: form solda, liste sağda (Grid) */
+.iki-sutun {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ===== Ana sayfa ===== */
+.karsilama {
+  background: linear-gradient(135deg, var(--ana), var(--ana-koyu));
+  color: var(--beyaz);
+  border-radius: var(--kose);
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.karsilama h1 {
+  margin-bottom: 0.5rem;
+}
+
+.karsilama-butonlar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.karsilama .buton {
+  background: var(--beyaz);
+  color: var(--ana-koyu);
+}
+
+.karsilama .buton:hover {
+  background: var(--ana-acik);
+}
+
+.karsilama .buton-ikincil {
+  background: transparent;
+  color: var(--beyaz);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.karsilama .buton-ikincil:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.istatistikler {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.istatistik {
+  background: var(--beyaz);
+  border: 1px solid var(--kenar);
+  border-radius: var(--kose);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--golge);
+}
+
+.istatistik .sayi {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ana);
+}
+
+.istatistik-turuncu .sayi {
+  color: var(--turuncu);
+}
+
+.istatistik-kirmizi .sayi {
+  color: var(--kirmizi);
+}
+
+.istatistik .etiket {
+  color: var(--soluk);
+  font-size: 0.9rem;
+}
+
+.hatirlatma-listesi {
+  list-style: none;
+}
+
+.hatirlatma {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--kenar);
+}
+
+.hatirlatma:last-child {
+  border-bottom: none;
+}
+
+.hatirlatma > div {
+  flex: 1;
+}
+
+/* ===== Butonlar ===== */
+.buton {
+  display: inline-block;
+  background: var(--ana);
+  color: var(--beyaz);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.buton:hover {
+  background: var(--ana-koyu);
+}
+
+.buton-ikincil {
+  background: var(--beyaz);
+  color: var(--ana-koyu);
+  border-color: var(--kenar);
+}
+
+.buton-ikincil:hover {
+  background: var(--ana-acik);
+}
+
+.buton-tehlike {
+  background: var(--beyaz);
+  color: var(--kirmizi);
+  border-color: #f0c4be;
+}
+
+.buton-tehlike:hover {
+  background: var(--kirmizi-acik);
+}
+
+.buton-kucuk {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+/* ===== Formlar ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-satir {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.form-satir-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+label,
+.etiket-baslik {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--kenar);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--beyaz);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+  border-color: var(--ana);
+}
+
+.hatali {
+  border-color: var(--kirmizi) !important;
+  background: var(--kirmizi-acik);
+}
+
+.hata {
+  color: var(--kirmizi);
+  font-size: 0.82rem;
+  min-height: 1em;
+}
+
+.sayac {
+  color: var(--soluk);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.radyo-grup {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.radyo-grup label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.form-butonlar {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.filtreler {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.filtreler input {
+  flex: 2;
+}
+
+.filtreler select {
+  flex: 1;
+}
+
+#hayvanFiltre {
+  width: auto;
+  min-width: 200px;
+}
+
+.uyari {
+  background: var(--turuncu-acik);
+  color: var(--turuncu);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+}
+
+.basari {
+  background: var(--yesil-acik);
+  color: var(--yesil);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+/* ===== Tablo ===== */
+.tablo-kapsayici {
+  overflow-x: auto;
+}
+
+.tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tablo th,
+.tablo td {
+  padding: 0.7rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--kenar);
+  vertical-align: middle;
+}
+
+.tablo th {
+  background: var(--ana-acik);
+  color: var(--ana-koyu);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tablo tbody tr:hover {
+  background: var(--zemin);
+}
+
+.tablo td:last-child {
+  white-space: nowrap;
+}
+
+/* ===== Durum rozetleri ===== */
+.rozet {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rozet-kirmizi {
+  background: var(--kirmizi-acik);
+  color: var(--kirmizi);
+}
+
+.rozet-turuncu {
+  background: var(--turuncu-acik);
+  color: var(--turuncu);
+}
+
+.rozet-yesil {
+  background: var(--yesil-acik);
+  color: var(--yesil);
+}
+
+.madde-listesi {
+  padding-left: 1.2rem;
+}
+
+.madde-listesi li {
+  margin-bottom: 0.4rem;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .iki-sutun {
+    grid-template-columns: 1fr;
+  }
+
+  .istatistikler {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-satir-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Mobil ===== */
+@media (max-width: 700px) {
+  .menu-buton {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--beyaz);
+    border-bottom: 1px solid var(--kenar);
+    padding: 0.5rem 1rem 1rem;
+    box-shadow: var(--golge);
+  }
+
+  .menu.acik {
+    display: flex;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .karsilama {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .form-satir,
+  .form-satir-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .filtreler {
+    flex-direction: column;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+
+  #hayvanFiltre {
+    width: 100%;
+  }
+
+  /* Mobilde tablo satırlarını kart görünümüne çevir */
+  .tablo thead {
+    display: none;
+  }
+
+  .tablo tr {
+    display: block;
+    border: 1px solid var(--kenar);
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .tablo td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px dashed var(--kenar);
+    padding: 0.45rem 0;
+  }
+
+  .tablo td:last-child {
+    border-bottom: none;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+
+  .tablo td::before {
+    content: attr(data-etiket);
+    font-weight: 600;
+    color: var(--soluk);
+  }
+
+  .tablo td:last-child::before {
+    content: none;
+  }
+}

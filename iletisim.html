@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiTakip | İletişim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo">🐾 PatiTakip</a>
+      <button class="menu-buton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hayvanlar.html">Hayvanlarım</a></li>
+          <li><a href="saglik.html">Sağlık Kayıtları</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici dar">
+    <h1>İletişim</h1>
+
+    <section class="panel">
+      <p>Öneri, hata bildirimi veya sorularınız için formu doldurun.</p>
+      <p id="basari" class="basari" hidden></p>
+
+      <form id="iletisimForm">
+        <div class="form-satir">
+          <div class="form-grup">
+            <label for="adSoyad">Ad Soyad *</label>
+            <input type="text" id="adSoyad" required name="adSoyad">
+            <small class="hata"></small>
+          </div>
+          <div class="form-grup">
+            <label for="eposta">E-posta *</label>
+            <input type="email" id="eposta" required name="eposta" placeholder="ornek@mail.com">
+            <small class="hata"></small>
+          </div>
+        </div>
+
+        <div class="form-grup">
+          <label for="konu">Konu *</label>
+          <select id="konu" required name="konu">
+            <option value="">Seçin...</option>
+            <option>Öneri</option>
+            <option>Hata bildirimi</option>
+            <option>Soru</option>
+          </select>
+          <small class="hata"></small>
+        </div>
+
+        <div class="form-grup">
+          <label for="mesaj">Mesaj *</label>
+          <textarea id="mesaj" required name="mesaj" rows="5" maxlength="500"></textarea>
+          <small class="sayac" id="mesajSayac">0 / 500</small>
+          <small class="hata"></small>
+        </div>
+
+        <div class="form-butonlar">
+          <button type="submit" class="buton">Gönder</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">© <span id="yil"></span> PatiTakip </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

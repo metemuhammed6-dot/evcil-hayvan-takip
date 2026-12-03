@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiTakip | Ana Sayfa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo">🐾 PatiTakip</a>
+      <button class="menu-buton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hayvanlar.html">Hayvanlarım</a></li>
+          <li><a href="saglik.html">Sağlık Kayıtları</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <section class="karsilama">
+      <h1>Evcil dostlarının sağlığı tek yerde</h1>
+      <p>Hayvanlarını kaydet, aşı ve veteriner tarihlerini takip et, hiçbir randevuyu kaçırma.</p>
+      <div class="karsilama-butonlar">
+        <a href="hayvanlar.html" class="buton">Hayvan Ekle</a>
+        <a href="saglik.html" class="buton buton-ikincil">Kayıt Ekle</a>
+      </div>
+    </section>
+
+    <!-- Hafta 6: sabit örnek içerik. Hafta 9'da JavaScript ile localStorage'dan doldurulacak. -->
+    <section class="istatistikler">
+      <div class="istatistik">
+        <span class="sayi" id="toplamHayvan">3</span>
+        <span class="etiket">Hayvan</span>
+      </div>
+      <div class="istatistik">
+        <span class="sayi" id="toplamKayit">5</span>
+        <span class="etiket">Sağlık Kaydı</span>
+      </div>
+      <div class="istatistik istatistik-turuncu">
+        <span class="sayi" id="yaklasanSayi">2</span>
+        <span class="etiket">Yaklaşan (30 gün)</span>
+      </div>
+      <div class="istatistik istatistik-kirmizi">
+        <span class="sayi" id="gecikenSayi">1</span>
+        <span class="etiket">Geciken</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Hatırlatmalar</h2>
+      <ul id="hatirlatmaListesi" class="hatirlatma-listesi">
+        <li class="hatirlatma">
+          <span class="emoji">🐱</span>
+          <div>
+            <strong>Boncuk</strong> – İç parazit
+            <div class="soluk">İlaç · 26.11.2026</div>
+          </div>
+          <span class="rozet rozet-kirmizi">Gecikti</span>
+        </li>
+        <li class="hatirlatma">
+          <span class="emoji">🐱</span>
+          <div>
+            <strong>Boncuk</strong> – Karma aşı
+            <div class="soluk">Aşı · 11.12.2026</div>
+          </div>
+          <span class="rozet rozet-turuncu">Yaklaşıyor</span>
+        </li>
+        <li class="hatirlatma">
+          <span class="emoji">🐶</span>
+          <div>
+            <strong>Karabaş</strong> – Kuduz aşısı
+            <div class="soluk">Aşı · 26.12.2026</div>
+          </div>
+          <span class="rozet rozet-yesil">Planlı</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">© <span id="yil"></span> PatiTakip </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

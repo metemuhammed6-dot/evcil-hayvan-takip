@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiTakip | Hakkında</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="logo">🐾 PatiTakip</a>
+      <button class="menu-buton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hayvanlar.html">Hayvanlarım</a></li>
+          <li><a href="saglik.html">Sağlık Kayıtları</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Hakkında</h1>
+
+    <section class="panel">
+      <h2>Proje</h2>
+      <p>
+        PatiTakip, evcil hayvan sahiplerinin hayvanlarını kaydedip aşı, veteriner kontrolü ve ilaç
+        tarihlerini takip edebildiği bir web uygulamasıdır. Veriler tarayıcının localStorage alanında
+        saklanır; sunucu veya üyelik gerekmez.
+      </p>
+    </section>
+
+    <div class="kart-izgara">
+      <article class="kart">
+        <h3>🐾 Hayvan yönetimi</h3>
+        <p>Hayvan ekleme, düzenleme, silme; isme ve türe göre arama.</p>
+      </article>
+      <article class="kart">
+        <h3>💉 Sağlık kayıtları</h3>
+        <p>Aşı, kontrol ve ilaç kayıtları; sonraki tarihe göre durum takibi.</p>
+      </article>
+      <article class="kart">
+        <h3>⏰ Hatırlatmalar</h3>
+        <p>Ana sayfada geciken ve 30 gün içinde yaklaşan işlemler.</p>
+      </article>
+    </div>
+
+    <section class="panel">
+      <h2>Kullanılan Teknolojiler</h2>
+      <ul class="madde-listesi">
+        <li><strong>HTML5:</strong> semantik etiketler (header, nav, main, section, article, footer)</li>
+        <li><strong>CSS3:</strong> harici stil dosyası, Flexbox, Grid, medya sorguları</li>
+        <li><strong>JavaScript:</strong> DOM işlemleri, olay dinleyicileri, form doğrulama</li>
+        <li><strong>localStorage:</strong> verilerin tarayıcıda kalıcı saklanması</li>
+        <li><strong>Git &amp; GitHub:</strong> sürüm kontrolü</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">© <span id="yil"></span> PatiTakip </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
